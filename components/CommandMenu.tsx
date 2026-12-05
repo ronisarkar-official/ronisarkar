@@ -36,7 +36,7 @@ import {
 	Info,
 } from 'lucide-react';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 
 import { useSound } from '@/hooks/use-sound';
 import { open001Sound } from '@/lib/open-001';

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, HTMLMotionProps } from 'framer-motion';
+import { motion, type HTMLMotionProps } from 'motion/react';
 import { ReactNode } from 'react';
 
 interface SpringAnimatedProps extends HTMLMotionProps<"div"> {

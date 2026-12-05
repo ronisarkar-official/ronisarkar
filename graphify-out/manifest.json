@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "components/CommandMenu.tsx": {
-    "mtime": 1791544187.6240294,
-    "seen": 1791544689.2090855,
-    "ast_hash": "f56faf0eff12461d767fc34f56b7715d",
+    "mtime": 1796472401.4734242,
+    "seen": 1796472541.1086593,
+    "ast_hash": "95f2b60f6ca2eedc4ed36a49a113eac9",
     "semantic_hash": ""
   },
   "components/Counter.tsx": {
@@ -192,9 +192,9 @@
     "semantic_hash": "c4a8f42d8dbfbc5c99b1e5ae9ab94dbd"
   },
   "components/FooterSurprise.tsx": {
-    "mtime": 1791052077.0613153,
-    "seen": 1791052170.32054,
-    "ast_hash": "68e912be6f90482771461f333c059540",
+    "mtime": 1796472401.4970055,
+    "seen": 1796472541.1086657,
+    "ast_hash": "74fb71e60200aaac5d4318ca4d151db4",
     "semantic_hash": ""
   },
   "components/Header.tsx": {
@@ -276,10 +276,10 @@
     "semantic_hash": ""
   },
   "components/SpringAnimated.tsx": {
-    "mtime": 1784651626.7217853,
-    "seen": 1791006871.8911572,
-    "ast_hash": "149967be8b39761f29bbfc3c817d41b7",
-    "semantic_hash": "149967be8b39761f29bbfc3c817d41b7"
+    "mtime": 1796472401.5146322,
+    "seen": 1796472541.1086824,
+    "ast_hash": "7d77eb7857d807661767163d574b9b97",
+    "semantic_hash": ""
   },
   "components/TechStack.tsx": {
     "mtime": 1792820438.1257093,
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "components/TextFlip.tsx": {
-    "mtime": 1793885258.414564,
-    "seen": 1793885739.5557706,
-    "ast_hash": "f1672de931b133a271c8d027975f0c05",
+    "mtime": 1796472401.5343063,
+    "seen": 1796472541.1086848,
+    "ast_hash": "2e158096b5b5cd9d87784a1bfa19134f",
     "semantic_hash": ""
   },
   "components/ThemeToggle.tsx": {
@@ -384,10 +384,10 @@
     "semantic_hash": "077fc561df6cfa74b87dd2f3079dbad0"
   },
   "components/animate-ui/primitives/base/tooltip.tsx": {
-    "mtime": 1784651626.7357116,
-    "seen": 1791006871.8911765,
-    "ast_hash": "7b0937929274c01bfe41efdb2527a7f9",
-    "semantic_hash": "7b0937929274c01bfe41efdb2527a7f9"
+    "mtime": 1796472401.554446,
+    "seen": 1796472541.1087012,
+    "ast_hash": "48ceb28664f238823598ba72f0911574",
+    "semantic_hash": ""
   },
   "components/animate-ui/primitives/buttons/button.tsx": {
     "mtime": 1784651626.7357116,
@@ -708,15 +708,15 @@
     "semantic_hash": "2b82e03ae1a59449eb3538c42f2a8258"
   },
   "next.config.ts": {
-    "mtime": 1792821627.4222693,
-    "seen": 1792822157.4628384,
-    "ast_hash": "551a135641e750492228c7fe21a8d72c",
+    "mtime": 1796472401.4476504,
+    "seen": 1796472541.1087792,
+    "ast_hash": "961f5d24b8367980bd31b26dc3460d56",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1793884123.8020422,
-    "seen": 1793884501.7883766,
-    "ast_hash": "1b658b83c405e6acc5f07f9fe2939c2f",
+    "mtime": 1796472443.580405,
+    "seen": 1796472541.1087801,
+    "ast_hash": "32c8c0813da218445167b7c30b36d8fd",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -1269,6 +1269,12 @@
     "mtime": 1792820034.2335496,
     "seen": 1792821435.5114639,
     "ast_hash": "86993c25e9f90ecd804b56a344226516",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796472406.484489,
+    "seen": 1796472541.1088092,
+    "ast_hash": "52c86b72e163b3f31eb1ecba5472250d",
     "semantic_hash": ""
   }
 }

@@ -49,7 +49,6 @@ const nextConfig: NextConfig = {
 		optimizePackageImports: [
 			'lucide-react',
 			'motion/react',
-			'framer-motion',
 			'@radix-ui/react-tooltip',
 			'@radix-ui/react-dialog',
 			'@radix-ui/react-hover-card',
