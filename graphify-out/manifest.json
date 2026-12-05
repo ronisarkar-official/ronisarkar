@@ -72,8 +72,8 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1791527496.9506752,
-    "seen": 1791527757.8951774,
+    "mtime": 1796468291.396747,
+    "seen": 1796468524.8610222,
     "ast_hash": "532337937078c12fee58e3b61a6521a5",
     "semantic_hash": ""
   },
@@ -678,9 +678,9 @@
     "semantic_hash": "60a5e3e44b578fde256c45d333fad1c6"
   },
   "lib/spotify.ts": {
-    "mtime": 1793884561.471099,
-    "seen": 1793885223.2898135,
-    "ast_hash": "7443fe83e4439b82c06a616efabe20ab",
+    "mtime": 1796470282.6855917,
+    "seen": 1796470302.9396586,
+    "ast_hash": "f72b2953d33b96db17b4c119969c73bc",
     "semantic_hash": ""
   },
   "lib/tech-stack.ts": {

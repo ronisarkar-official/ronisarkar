@@ -17,6 +17,9 @@ const refresh_token = process.env.SPOTIFY_REFRESH_TOKEN;
 const lastfm_api_key = process.env.LASTFM_API_KEY;
 const lastfm_username = process.env.LASTFM_USERNAME;
 
+// ListenBrainz configuration (free, no API key required)
+const listenbrainz_username = process.env.LISTENBRAINZ_USERNAME;
+
 const basic = Buffer.from(`${client_id}:${client_secret}`).toString('base64');
 const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token';
 const NOW_PLAYING_ENDPOINT =
@@ -152,6 +155,150 @@ async function getLastFmData(): Promise<SpotifyData | null> {
 	return null;
 }
 
+interface ListenBrainzUrlRel {
+	type?: string;
+	url?: string;
+}
+
+interface ListenBrainzListen {
+	listened_at?: number;
+	track_metadata?: {
+		artist_name?: string;
+		track_name?: string;
+		release_name?: string;
+		additional_info?: {
+			origin_url?: string;
+			spotify_id?: string;
+			recording_mbid?: string;
+		};
+		mbid_mapping?: {
+			caa_id?: number;
+			caa_release_mbid?: string;
+			recording_mbid?: string;
+			url_rels?: ListenBrainzUrlRel[];
+		};
+	};
+}
+
+async function getSpotifyOEmbedThumbnail(
+	spotifyUrl: string,
+): Promise<string | undefined> {
+	try {
+		const res = await fetch(
+			`https://open.spotify.com/oembed?url=${encodeURIComponent(spotifyUrl)}`,
+			{ next: { revalidate: 86400 } },
+		);
+		if (res.ok) {
+			const data = await res.json();
+			return typeof data.thumbnail_url === 'string' ?
+					data.thumbnail_url
+				:	undefined;
+		}
+	} catch (error) {
+		console.error('[Spotify oEmbed] Error fetching thumbnail:', error);
+	}
+	return undefined;
+}
+
+async function mapListenBrainzTrack(
+	listen: ListenBrainzListen,
+	isPlaying: boolean,
+	username: string,
+): Promise<SpotifyData | null> {
+	const meta = listen.track_metadata;
+	if (!meta?.track_name) {
+		return null;
+	}
+
+	const mapping = meta.mbid_mapping;
+	let albumImageUrl =
+		mapping?.caa_id && mapping?.caa_release_mbid ?
+			`https://coverartarchive.org/release/${mapping.caa_release_mbid}/${mapping.caa_id}-250.jpg`
+		:	undefined;
+
+	const spotifyRel = mapping?.url_rels?.find((rel) =>
+		rel.url?.includes('open.spotify.com/'),
+	)?.url;
+	const songUrl =
+		spotifyRel ||
+		meta.additional_info?.origin_url ||
+		meta.additional_info?.spotify_id ||
+		`https://listenbrainz.org/user/${encodeURIComponent(username)}/`;
+
+	if (!albumImageUrl && songUrl.includes('open.spotify.com/')) {
+		albumImageUrl = await getSpotifyOEmbedThumbnail(songUrl);
+	}
+
+	return {
+		isPlaying,
+		title: meta.track_name,
+		artist: meta.artist_name || 'Unknown Artist',
+		album: meta.release_name || undefined,
+		albumImageUrl,
+		songUrl,
+	};
+}
+
+async function getListenBrainzData(): Promise<SpotifyData | null> {
+	if (!listenbrainz_username) {
+		return null;
+	}
+
+	const encodedUser = encodeURIComponent(listenbrainz_username);
+
+	try {
+		const nowPlayingRes = await fetch(
+			`https://api.listenbrainz.org/1/user/${encodedUser}/playing-now`,
+			{ cache: 'no-store' },
+		);
+
+		if (nowPlayingRes.ok) {
+			const data = await nowPlayingRes.json();
+			const payload = data.payload;
+			if (payload?.playing_now && payload?.listens?.length > 0) {
+				const mapped = await mapListenBrainzTrack(
+					payload.listens[0],
+					true,
+					listenbrainz_username,
+				);
+				if (mapped) {
+					console.log(
+						`[ListenBrainz] Now playing: "${mapped.title}" by ${mapped.artist}`,
+					);
+					return mapped;
+				}
+			}
+		}
+
+		const listensRes = await fetch(
+			`https://api.listenbrainz.org/1/user/${encodedUser}/listens?count=1`,
+			{ cache: 'no-store' },
+		);
+
+		if (listensRes.ok) {
+			const data = await listensRes.json();
+			const listens = data.payload?.listens as ListenBrainzListen[] | undefined;
+			if (listens && listens.length > 0) {
+				const mapped = await mapListenBrainzTrack(
+					listens[0],
+					false,
+					listenbrainz_username,
+				);
+				if (mapped) {
+					console.log(
+						`[ListenBrainz] Last played: "${mapped.title}" by ${mapped.artist}`,
+					);
+					return mapped;
+				}
+			}
+		}
+	} catch (error) {
+		console.error('[ListenBrainz] Error fetching data:', error);
+	}
+
+	return null;
+}
+
 /**
  * Default state to show when no music is available
  */
@@ -166,81 +313,86 @@ const DEFAULT_STATE: SpotifyData = {
 
 /**
  * Fetches current music playing data without caching.
- * Tries Last.fm first for real-time data, then falls back to Spotify.
+ * Tries ListenBrainz first (free, no subscription required),
+ * then Spotify API, then Last.fm as fallback.
  * Use this for real-time updates (API routes, client polling).
  */
 export async function getSpotifyData(): Promise<SpotifyData> {
-	// Try Last.fm first for real-time data
+	const listenBrainzData = await getListenBrainzData();
+	if (listenBrainzData) {
+		return listenBrainzData;
+	}
+
+	if (client_id && client_secret && refresh_token) {
+		try {
+			const { access_token } = await getAccessToken();
+
+			if (access_token) {
+				// Try to get currently playing
+				const response = await fetch(NOW_PLAYING_ENDPOINT, {
+					headers: {
+						Authorization: `Bearer ${access_token}`,
+					},
+					cache: 'no-store',
+				});
+
+				// If nothing playing or error, fall back to recently played
+				if (response.status === 204 || response.status > 400) {
+					const recentlyPlayed = await getRecentlyPlayed(access_token);
+					if (recentlyPlayed) {
+						console.log('[Spotify] Recently played:', recentlyPlayed.title);
+						return recentlyPlayed;
+					}
+					console.log('[Spotify] No recently played tracks found');
+				} else {
+					const song = await response.json();
+
+					// If no current item, fall back to recently played
+					if (!song.item) {
+						const recentlyPlayed = await getRecentlyPlayed(access_token);
+						if (recentlyPlayed) {
+							console.log(
+								'[Spotify] Recently played (no item):',
+								recentlyPlayed.title,
+							);
+							return recentlyPlayed;
+						}
+						console.log('[Spotify] No item in current playing');
+					} else {
+						const result = {
+							isPlaying: song.is_playing,
+							title: song.item.name,
+							artist: song.item.artists
+								.map((artist: any) => artist.name)
+								.join(', '),
+							album: song.item.album.name,
+							albumImageUrl: song.item.album.images[0]?.url,
+							songUrl: song.item.external_urls.spotify,
+						};
+
+						console.log(
+							'[Spotify] Current track:',
+							result.title,
+							'| Playing:',
+							result.isPlaying,
+						);
+						return result;
+					}
+				}
+			}
+		} catch (error) {
+			console.error('[Spotify] Error fetching data:', error);
+		}
+	}
+
+	// Fall back to Last.fm if Spotify is unavailable or not configured
 	const lastFmData = await getLastFmData();
 	if (lastFmData) {
 		console.log('[Last.fm] Using Last.fm data');
 		return lastFmData;
 	}
 
-	// Fall back to Spotify if Last.fm not available
-	if (!client_id || !client_secret || !refresh_token) {
-		console.log('[Spotify] Credentials not configured, and Last.fm failed');
-		return DEFAULT_STATE;
-	}
-
-	try {
-		const { access_token } = await getAccessToken();
-
-		// Try to get currently playing
-		const response = await fetch(NOW_PLAYING_ENDPOINT, {
-			headers: {
-				Authorization: `Bearer ${access_token}`,
-			},
-			cache: 'no-store',
-		});
-
-		// If nothing playing or error, fall back to recently played
-		if (response.status === 204 || response.status > 400) {
-			const recentlyPlayed = await getRecentlyPlayed(access_token);
-			if (recentlyPlayed) {
-				console.log('[Spotify] Recently played:', recentlyPlayed.title);
-				return recentlyPlayed;
-			}
-			console.log('[Spotify] No recently played tracks found');
-			return DEFAULT_STATE;
-		}
-
-		const song = await response.json();
-
-		// If no current item, fall back to recently played
-		if (!song.item) {
-			const recentlyPlayed = await getRecentlyPlayed(access_token);
-			if (recentlyPlayed) {
-				console.log(
-					'[Spotify] Recently played (no item):',
-					recentlyPlayed.title,
-				);
-				return recentlyPlayed;
-			}
-			console.log('[Spotify] No item in current playing');
-			return DEFAULT_STATE;
-		}
-
-		const result = {
-			isPlaying: song.is_playing,
-			title: song.item.name,
-			artist: song.item.artists.map((artist: any) => artist.name).join(', '),
-			album: song.item.album.name,
-			albumImageUrl: song.item.album.images[0]?.url,
-			songUrl: song.item.external_urls.spotify,
-		};
-
-		console.log(
-			'[Spotify] Current track:',
-			result.title,
-			'| Playing:',
-			result.isPlaying,
-		);
-		return result;
-	} catch (error) {
-		console.error('[Spotify] Error fetching data:', error);
-		return DEFAULT_STATE;
-	}
+	return DEFAULT_STATE;
 }
 
 /**
