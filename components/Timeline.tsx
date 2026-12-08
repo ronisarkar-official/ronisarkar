@@ -15,6 +15,7 @@ export default function Timeline({ experience }: Props) {
 						<TimelineItem
 							key={id}
 							experience={exp}
+							defaultOpen={id === 0}
 						/>
 					))}
 				</ul>

@@ -1,18 +1,32 @@
 {
 	"career": [
 		{
-			"name": "Independent Projects & Freelance",
-			"href": "/",
-			"title": "Full-Stack Developer (Student / Project Lead)",
-			"logo": "/freelancer.png",
-			"start": "Jul 2026",
-			"end": "",
+			"name": "Technothon TIU",
+			"href": "https://www.technothontiu.com/",
+			"title": "Frontend Developer",
+			"logo": "https://ik.imagekit.io/2zeqzsn1n/tech.webp",
+			"start": "Aug 2026",
+			"end": "Present",
 			"description": [
-				"Built and launched a full-featured Next.js blog with Tailwind CSS — including user authentication, an admin panel, post CRUD, SEO optimizations, search, and pagination.",
-				"Designed a clean MySQL schema and implemented server-side APIs in PHP, plus client-side validation and responsive UI for a smoother user experience.",
-				"Managed the project end-to-end: gathered requirements, implemented features, version-controlled the codebase with Git, and deployed the site — gaining hands-on experience with deployment and CI practices."
+				"Working as a Frontend Developer for Technothon, a technical club at Techno India University.",
+				"Developing responsive user interfaces and implementing frontend features using modern web technologies.",
+				"Collaborating with team members to improve website usability, design consistency, and overall user experience."
 			]
-		},{
+		},
+		{
+			"name": "Troyz Solutions",
+			"href": "https://www.troyzsolutions.com/",
+			"title": "Feature Development Intern",
+			"logo": "https://ik.imagekit.io/2zeqzsn1n/troyz-logo.webp?updatedAt=1796748967613",
+			"start": "Oct 2026",
+			"end": "Dec 2026",
+			"description": [
+				"Successfully completed a Woobi App Development Internship as a Feature Development Intern in the Product Innovation Team.",
+				"Contributed to the design, development, and enhancement of Woobi, an Interactive 3D Try-On, Virtual Fitting Room, and Smart AI Wardrobe Platform.",
+				"Worked on feature development and product improvements, gaining practical experience in building and enhancing real-world application features."
+			]
+		},
+		{
 			"name": "3Skill Training",
 			"href": "https://3skill.in",
 			"title": "Web Development Intern",

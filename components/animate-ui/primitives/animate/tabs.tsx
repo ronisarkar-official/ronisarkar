@@ -295,7 +295,7 @@ function TabsContents({
     <motion.div
       ref={containerRef}
       data-slot="tabs-contents"
-      style={{ overflow: 'hidden' }}
+      style={{ overflow: 'clip' }}
       initial={false}
       animate={{ height: hasValidHeight ? height : 'auto' }}
       transition={!ready ? { duration: 0 } : transition}
@@ -346,9 +346,9 @@ function TabsContent({
       role="tabpanel"
       data-slot="tabs-content"
       inert={!isActive}
-      style={{ overflow: 'hidden', ...style }}
+      style={{ overflow: 'clip', ...style }}
       initial={false}
-      animate={{ filter: isActive ? 'blur(0px)' : 'blur(4px)' }}
+      animate={{ filter: isActive ? 'none' : 'blur(4px)' }}
       transition={{ type: 'spring', stiffness: 200, damping: 25 }}
       {...props}
     />

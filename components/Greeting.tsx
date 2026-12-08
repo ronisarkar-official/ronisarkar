@@ -11,7 +11,9 @@ function getClientGreeting(): string {
 }
 
 export default function Greeting() {
-	const [greeting, setGreeting] = React.useState<string>(getClientGreeting);
+	// Start with a deterministic placeholder so SSR and hydration match,
+	// avoiding React bailing out when useEffect updates to the client's local time.
+	const [greeting, setGreeting] = React.useState<string>('\u00A0');
 
 	React.useEffect(() => {
 		// Set greeting using user's actual browser/local device time
@@ -25,5 +27,5 @@ export default function Greeting() {
 		return () => clearInterval(interval);
 	}, []);
 
-	return <span suppressHydrationWarning>{greeting}</span>;
+	return <span>{greeting}</span>;
 }

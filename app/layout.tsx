@@ -300,7 +300,7 @@ export default function RootLayout({
 				/>
 			</head>
 			<body
-				className={`${jetbrainsMono.variable} antialiased overflow-x-hidden selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black`}>
+				className={`${jetbrainsMono.variable} antialiased overflow-x-clip selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black`}>
 				<ThemeProvider
 					attribute="class"
 					defaultTheme="system"

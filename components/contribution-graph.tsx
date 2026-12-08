@@ -131,7 +131,7 @@ export default async function ContributionGraph({
 
 	return (
 		<>
-			<div className="flex items-center justify-between px-6 md:px-0">
+			<div className="flex items-center justify-between">
 				<div className="flex flex-col">
 					<h2 className="text-3xl font-semibold text-foreground">
 						GitHub Activity

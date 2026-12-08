@@ -1,6 +1,35 @@
 {
 	"projects": [
 		{
+			"name": "Remarkio",
+			"description": "An open-source AI-powered LinkedIn comment assistant that generates context-aware, tone-matched replies directly inside your LinkedIn feed. Supports multiple AI providers, including Gemini, Claude, GPT-4o, and local Ollama models, giving users full control over how they generate thoughtful comments.",
+			"image": "https://ik.imagekit.io/2zeqzsn1n/remarkio.webp",
+			"tags": [
+				"Next.js",
+				"React 19",
+				"TypeScript",
+				"TailwindCSS v4",
+				"AI Integration",
+				"Gemini",
+				"Claude",
+				"OpenAI",
+				"Ollama",
+				"Browser Extension"
+			],
+			"links": [
+				{
+					"name": "Website",
+					"href": "https://remarkio.vercel.app/",
+					"icon": "globe"
+				},
+				{
+					"name": "Source",
+					"href": "https://github.com/ronisarkar-official/remarkio",
+					"icon": "github"
+				}
+			]
+		},
+		{
 			"name": "Open Smile",
 			"description": "A gamified AI rewards platform built for the AI Unleashed hackathon. On-device MediaPipe scores how genuine your smile is in real time, converting your score into coins redeemable for real gift cards — with daily streaks, anti-cheat validation, and a live leaderboard.",
 			"image": "https://ik.imagekit.io/2zeqzsn1n/project8.webp?q-auto",
