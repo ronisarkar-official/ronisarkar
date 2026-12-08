@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { env } from '@/env';
 
 export interface SpotifyData {
 	isPlaying: boolean;
@@ -9,16 +10,16 @@ export interface SpotifyData {
 	songUrl?: string;
 }
 
-const client_id = process.env.SPOTIFY_CLIENT_ID;
-const client_secret = process.env.SPOTIFY_CLIENT_SECRET;
-const refresh_token = process.env.SPOTIFY_REFRESH_TOKEN;
+const client_id = env.SPOTIFY_CLIENT_ID;
+const client_secret = env.SPOTIFY_CLIENT_SECRET;
+const refresh_token = env.SPOTIFY_REFRESH_TOKEN;
 
 // Last.fm configuration
-const lastfm_api_key = process.env.LASTFM_API_KEY;
-const lastfm_username = process.env.LASTFM_USERNAME;
+const lastfm_api_key = env.LASTFM_API_KEY;
+const lastfm_username = env.LASTFM_USERNAME;
 
 // ListenBrainz configuration (free, no API key required)
-const listenbrainz_username = process.env.LISTENBRAINZ_USERNAME;
+const listenbrainz_username = env.LISTENBRAINZ_USERNAME;
 
 const basic = Buffer.from(`${client_id}:${client_secret}`).toString('base64');
 const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token';
@@ -200,6 +201,21 @@ async function getSpotifyOEmbedThumbnail(
 	return undefined;
 }
 
+async function verifyImageUrl(url: string): Promise<string | undefined> {
+	try {
+		const res = await fetch(url, {
+			method: 'HEAD',
+			signal: AbortSignal.timeout(3000),
+		});
+		if (res.ok) {
+			return url;
+		}
+	} catch {
+		// Ignore network/timeout errors and fall through to undefined
+	}
+	return undefined;
+}
+
 async function mapListenBrainzTrack(
 	listen: ListenBrainzListen,
 	isPlaying: boolean,
@@ -211,22 +227,27 @@ async function mapListenBrainzTrack(
 	}
 
 	const mapping = meta.mbid_mapping;
-	let albumImageUrl =
-		mapping?.caa_id && mapping?.caa_release_mbid ?
-			`https://coverartarchive.org/release/${mapping.caa_release_mbid}/${mapping.caa_id}-250.jpg`
-		:	undefined;
-
 	const spotifyRel = mapping?.url_rels?.find((rel) =>
 		rel.url?.includes('open.spotify.com/'),
 	)?.url;
+	const originUrl = meta.additional_info?.origin_url;
 	const songUrl =
+		(originUrl?.includes('open.spotify.com/') ? originUrl : undefined) ||
 		spotifyRel ||
-		meta.additional_info?.origin_url ||
+		originUrl ||
 		meta.additional_info?.spotify_id ||
 		`https://listenbrainz.org/user/${encodeURIComponent(username)}/`;
 
-	if (!albumImageUrl && songUrl.includes('open.spotify.com/')) {
-		albumImageUrl = await getSpotifyOEmbedThumbnail(songUrl);
+	// Prefer Spotify's oEmbed CDN artwork when a Spotify URL is available;
+	// Cover Art Archive thumbnails can 404 or be slow to redirect.
+	let albumImageUrl =
+		songUrl.includes('open.spotify.com/') ?
+			await getSpotifyOEmbedThumbnail(songUrl)
+		:	undefined;
+
+	if (!albumImageUrl && mapping?.caa_id && mapping?.caa_release_mbid) {
+		const caaUrl = `https://coverartarchive.org/release/${mapping.caa_release_mbid}/${mapping.caa_id}-250.jpg`;
+		albumImageUrl = await verifyImageUrl(caaUrl);
 	}
 
 	return {

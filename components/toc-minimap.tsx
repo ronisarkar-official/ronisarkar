@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/hover-card"
 import { useSound } from "@/hooks/use-sound"
 import { uMiniMapOpenSound } from "@/lib/u-mini-map-open"
-import { click001Sound } from "@/lib/click-001"
+import { click003Sound } from "@/lib/click-003"
 
 import { type TOCItemType, extractTocFromPortableText } from "@/lib/toc"
 export { type TOCItemType, extractTocFromPortableText }
@@ -25,7 +25,7 @@ export function TOCMinimap({ items: propItems, className }: TOCMinimapProps) {
   const [scannedItems, setScannedItems] = useState<TOCItemType[]>([])
   const [open, setOpen] = useState(false)
   const [playOpen] = useSound(uMiniMapOpenSound, { volume: 0.25 })
-  const [playClick] = useSound(click001Sound, { volume: 0.2, interrupt: true })
+  const [playClick] = useSound(click003Sound, { volume: 0.2, interrupt: true })
   const wasOpenRef = useRef(false)
 
   const handleOpenChange = useCallback((nextOpen: boolean) => {
@@ -235,14 +235,17 @@ function handleItemClick(e: React.MouseEvent<HTMLAnchorElement>) {
 }
 
 function scrollToHeading(url: string) {
-  history.pushState(null, "", url)
+  window.history.replaceState(null, "", url)
   const id = url.replace("#", "")
   const element = document.getElementById(id)
   if (element) {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
     const top = element.getBoundingClientRect().top + window.scrollY - 90
     window.scrollTo({
       top,
-      behavior: "smooth",
+      behavior: prefersReducedMotion ? "auto" : "smooth",
     })
   }
 }

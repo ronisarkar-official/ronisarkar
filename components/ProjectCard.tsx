@@ -14,9 +14,10 @@ import Icon from './Icon';
 
 interface Props {
 	project: Project;
+	eager?: boolean;
 }
 
-export function ProjectCard({ project }: Props) {
+export function ProjectCard({ project, eager = false }: Props) {
 	const { name, description, image, tags, links } = project;
 
 	return (
@@ -30,7 +31,7 @@ export function ProjectCard({ project }: Props) {
 							fill
 							sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 460px"
 							className="object-top outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-							loading="lazy"
+							loading={eager ? 'eager' : 'lazy'}
 						/>
 					</div>
 				)}

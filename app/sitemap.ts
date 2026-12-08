@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getAllPostSlugs } from '@/lib/sanity';
+import { env } from '@/env';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-	const baseUrl =
-		process.env.NEXT_PUBLIC_BASE_URL || 'https://roni-sarkar.vercel.app';
+	const baseUrl = env.NEXT_PUBLIC_BASE_URL;
 
 	// Fetch all blog post slugs from Sanity
 	const blogSlugs = await getAllPostSlugs();

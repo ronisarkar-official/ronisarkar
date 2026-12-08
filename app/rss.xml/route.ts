@@ -1,9 +1,9 @@
 import { getAllSanityPosts } from '@/lib/sanity';
+import { env } from '@/env';
 
 export async function GET() {
 	const posts = await getAllSanityPosts();
-	const siteUrl =
-		process.env.NEXT_PUBLIC_BASE_URL || 'https://roni-sarkar.vercel.app';
+	const siteUrl = env.NEXT_PUBLIC_BASE_URL;
 
 	const rssItems = posts
 		.map((post) => {

@@ -12,6 +12,7 @@ import type { Metadata } from 'next';
 import { ShareMenu } from '@/components/share-menu';
 import { TOCMinimap } from '@/components/toc-minimap';
 import { extractTocFromPortableText } from '@/lib/toc';
+import { env } from '@/env';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
@@ -69,7 +70,7 @@ export async function generateMetadata({
         : [],
     },
     alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://roni-sarkar.vercel.app'}/blog/${slug}`,
+      canonical: `${env.NEXT_PUBLIC_BASE_URL}/blog/${slug}`,
     },
   };
 }
@@ -85,7 +86,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const readingTime = calculateReadingTime(post.body);
   const tocItems = extractTocFromPortableText(post.body);
 
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://roni-sarkar.vercel.app';
+  const baseUrl = env.NEXT_PUBLIC_BASE_URL;
 
   const articleJsonLd = [
     {

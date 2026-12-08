@@ -239,7 +239,7 @@ export const ImageSwiper: React.FC<ImageSwiperProps> = memo(({
 						sizes={displayIndex === 0 ? '225px' : '140px'}
 						className="object-cover select-none pointer-events-none outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
 						draggable={false}
-						priority={originalIndex === 0}
+						loading={originalIndex === 0 ? 'eager' : 'lazy'}
 						fetchPriority={originalIndex === 0 ? 'high' : 'auto'}
 					/>
 				</div>

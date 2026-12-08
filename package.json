@@ -17,6 +17,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.4.6",
     "@base-ui/react": "^1.9.0",
     "@floating-ui/react": "^0.27.20",
     "@portabletext/react": "^4.0.3",

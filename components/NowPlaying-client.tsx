@@ -35,6 +35,7 @@ interface Props {
  */
 export default function NowPlayingClient({ initialData }: Props) {
 	const [data, setData] = useState<SpotifyData>(initialData);
+	const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
 
 	const fetchData = useCallback(async () => {
 		try {
@@ -61,6 +62,9 @@ export default function NowPlayingClient({ initialData }: Props) {
 
 	const containerBase =
 		'w-full rounded-lg border transition-colors duration-150';
+	const showImage = Boolean(
+		data.albumImageUrl && failedImageUrl !== data.albumImageUrl,
+	);
 
 	return (
 		<div
@@ -69,7 +73,7 @@ export default function NowPlayingClient({ initialData }: Props) {
 			<div className={`${containerBase} border-gray-200 dark:border-zinc-700`}>
 				<div className="flex items-center gap-3 p-3">
 					{/* Album artwork or Spotify icon */}
-					{data.albumImageUrl ?
+					{showImage && data.albumImageUrl ?
 						<div className="relative w-14 h-14 flex-shrink-0 rounded-md overflow-hidden [box-shadow:var(--shadow-border)]">
 							<Image
 								src={data.albumImageUrl}
@@ -79,6 +83,7 @@ export default function NowPlayingClient({ initialData }: Props) {
 								className="object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
 								unoptimized
 								priority={false}
+								onError={() => setFailedImageUrl(data.albumImageUrl ?? null)}
 							/>
 						</div>
 					:	<div className="w-14 h-14 flex-shrink-0 rounded-md overflow-hidden grid place-items-center">

@@ -7,13 +7,13 @@ import { Moon } from './animate-ui/icons/moon';
 import { Sun } from './animate-ui/icons/sun';
 import { AnimateIcon } from './animate-ui/icons/icon';
 import { useSound } from '@/hooks/use-sound';
-import { switch002Sound } from '@/lib/switch-002';
+import { clickSoftSound } from '@/lib/click-soft';
 
 export default function ThemeToggle() {
 	const { setTheme, resolvedTheme } = useTheme();
 	const [mounted, setMounted] = useState(false);
 
-	const [playSwitch] = useSound(switch002Sound, {
+	const [playClick] = useSound(clickSoftSound, {
 		volume: 0.25,
 		interrupt: true,
 	});
@@ -25,7 +25,7 @@ export default function ThemeToggle() {
 	const handleThemeToggle = () => {
 		const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark';
 		// Modulate playback rate subtly: slightly deeper for dark, brighter for light
-		playSwitch({ playbackRate: nextTheme === 'dark' ? 0.92 : 1.1 });
+		playClick({ playbackRate: nextTheme === 'dark' ? 0.92 : 1.1 });
 		setTheme(nextTheme);
 	};
 

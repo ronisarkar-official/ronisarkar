@@ -1,5 +1,6 @@
-const siteUrl =
-	process.env.NEXT_PUBLIC_BASE_URL || 'https://roni-sarkar.vercel.app';
+import { env } from '@/env';
+
+const siteUrl = env.NEXT_PUBLIC_BASE_URL;
 
 const robotsTxt = `# Allow search indexing, block AI training crawlers from bulk scraping while allowing llms.txt
 User-agent: GPTBot

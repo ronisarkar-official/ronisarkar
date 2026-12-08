@@ -8,6 +8,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Analytics } from '@vercel/analytics/react';
 import ClientShell from '@/components/ClientShell';
 import LayoutContainer from '@/components/LayoutContainer';
+import { env } from '@/env';
 
 const jetbrainsMono = JetBrains_Mono({
 	variable: '--font-jetbrains-mono',
@@ -17,8 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 // Make sure this is the canonical domain you control. Change if needed.
-const BASE_URL =
-	process.env.NEXT_PUBLIC_BASE_URL || 'https://roni-sarkar.vercel.app';
+const BASE_URL = env.NEXT_PUBLIC_BASE_URL;
 
 export const metadata: Metadata = {
 	title: {

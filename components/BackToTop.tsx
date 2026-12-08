@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useSound } from '@/hooks/use-sound';
-import { click001Sound } from '@/lib/click-001';
+import { click003Sound } from '@/lib/click-003';
 
 type BackToTopProps = {
 	/** Number of pixels user must scroll before button shows (default: 300) */
@@ -23,7 +23,7 @@ export default function BackToTop({
 	ariaLabel = 'Back to top',
 }: BackToTopProps) {
 	const [visible, setVisible] = useState(false);
-	const [playClick] = useSound(click001Sound, { volume: 0.18, interrupt: true });
+	const [playClick] = useSound(click003Sound, { volume: 0.18, interrupt: true });
 	const mountedRef = useRef(false);
 	const ticking = useRef(false);
 

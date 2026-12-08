@@ -1,5 +1,6 @@
 import { createClient } from 'next-sanity'
 
+import { env } from '@/env'
 import { apiVersion, dataset, projectId } from '../env'
 
 export const client = createClient({
@@ -18,6 +19,6 @@ export const writeClient = createClient({
   dataset,
   apiVersion,
   useCdn: false, // We need fresh data for updates
-  token: process.env.SANITY_API_TOKEN,
+  token: env.SANITY_API_TOKEN,
 })
 

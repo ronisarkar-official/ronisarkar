@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { env } from '@/env';
 
 // In-memory rate limiting map: IP -> array of timestamps (ms)
 const rateLimitMap = new Map<string, number[]>();
@@ -60,9 +61,9 @@ export async function POST(req: Request) {
 			);
 		}
 
-		const emailUser = process.env.EMAIL_USER;
-		const emailPass = process.env.EMAIL_PASS;
-		const recipientEmail = process.env.CONTACT_RECIPIENT_EMAIL || 'ronisarkar10938@gmail.com';
+		const emailUser = env.EMAIL_USER;
+		const emailPass = env.EMAIL_PASS;
+		const recipientEmail = env.CONTACT_RECIPIENT_EMAIL;
 
 		if (!emailUser || !emailPass) {
 			console.error('Email credentials missing in environment variables.');

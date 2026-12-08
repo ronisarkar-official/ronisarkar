@@ -1,7 +1,12 @@
 'use client';
 
 import * as React from 'react';
-import { motion, isMotionComponent, type HTMLMotionProps } from 'motion/react';
+import {
+  motion,
+  isMotionComponent,
+  isValidMotionProp,
+  type HTMLMotionProps,
+} from 'motion/react';
 import { cn } from '@/lib/utils';
 
 type AnyProps = Record<string, unknown>;
@@ -63,24 +68,42 @@ function Slot<T extends HTMLElement = HTMLElement>({
   ref,
   ...props
 }: SlotProps<T>) {
+  const isValid = React.isValidElement(children);
+  const childType = isValid ? children.type : null;
+
   const isAlreadyMotion =
-    typeof children.type === 'object' &&
-    children.type !== null &&
-    isMotionComponent(children.type);
+    typeof childType === 'object' &&
+    childType !== null &&
+    isMotionComponent(childType);
 
-  const Base = React.useMemo(
-    () =>
-      isAlreadyMotion
-        ? (children.type as React.ElementType)
-        : motion.create(children.type as React.ElementType),
-    [isAlreadyMotion, children.type],
-  );
+  const hasMotionProps = React.useMemo(() => {
+    if (isAlreadyMotion) return false;
+    if (Object.keys(props).some(isValidMotionProp)) return true;
+    if (isValid && children.props && typeof children.props === 'object') {
+      return Object.keys(children.props).some(isValidMotionProp);
+    }
+    return false;
+  }, [isAlreadyMotion, isValid, children, props]);
 
-  if (!React.isValidElement(children)) return null;
+  const Base = React.useMemo(() => {
+    if (!childType || (!isAlreadyMotion && !hasMotionProps)) return null;
+    return isAlreadyMotion
+      ? (childType as React.ElementType)
+      : motion.create(childType as React.ElementType);
+  }, [isAlreadyMotion, hasMotionProps, childType]);
+
+  if (!isValid) return null;
 
   const { ref: childRef, ...childProps } = children.props as AnyProps;
 
   const mergedProps = mergeProps(childProps, props);
+
+  if (!Base) {
+    return React.cloneElement(children, {
+      ...mergedProps,
+      ref: mergeRefs(childRef as React.Ref<T>, ref),
+    } as AnyProps);
+  }
 
   return (
     <Base {...mergedProps} ref={mergeRefs(childRef as React.Ref<T>, ref)} />

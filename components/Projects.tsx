@@ -21,8 +21,12 @@ export default function Projects({ limit }: Props) {
 
     return (
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {displayProjects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+        {displayProjects.map((project, index) => (
+          <ProjectCard
+            key={project.name}
+            project={project}
+            eager={!limit && index < 2}
+          />
         ))}
       </section>
     );

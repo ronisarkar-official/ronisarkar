@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Socials from './Socials';
 import FooterSurprise from './FooterSurprise';
+import { env } from '@/env';
 // import Socials from "./Socials";
 
 export default function Footer() {
@@ -15,7 +16,7 @@ export default function Footer() {
 							<Link
 								className="link"
 								href="/">
-								{process.env.NEXT_PUBLIC_SITE_NAME}. All rights reserved.
+								{env.NEXT_PUBLIC_SITE_NAME}. All rights reserved.
 							</Link>{' '}
 						</p>
 						<FooterSurprise />

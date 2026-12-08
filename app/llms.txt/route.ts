@@ -1,6 +1,7 @@
 import { getAllSanityPosts, getSiteSettings } from '@/lib/sanity';
 import projectsData from '@/data/projects.json';
 import socialsData from '@/data/socials.json';
+import { env } from '@/env';
 
 export const revalidate = 3600;
 
@@ -23,8 +24,7 @@ async function fetchWithTimeout<T>(
 }
 
 export async function GET() {
-	const siteUrl =
-		process.env.NEXT_PUBLIC_BASE_URL || 'https://roni-sarkar.vercel.app';
+	const siteUrl = env.NEXT_PUBLIC_BASE_URL;
 
 	if (cachedContent && Date.now() - lastCacheTime < CACHE_TTL_MS) {
 		return new Response(cachedContent, {
