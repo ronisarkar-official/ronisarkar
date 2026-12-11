@@ -21,7 +21,10 @@ export function buildGlobalJsonLd() {
 			'@type': 'Person',
 			'@id': PERSON_ID,
 			name: 'Roni Sarkar',
+			alternateName: ['ronisarkar-official', 'Roni Sarkar Dev'],
 			url: BASE_URL,
+			mainEntityOfPage: BASE_URL,
+			email: 'mailto:ronisarkar10938@gmail.com',
 			image: PROFILE_IMAGE_URL,
 			sameAs: [
 				'https://github.com/ronisarkar-official',
@@ -99,15 +102,41 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
 }
 
 /**
+ * Build a SoftwareSourceCode / CreativeWork JSON-LD node for a project.
+ */
+function buildProjectJsonLd(project: Project) {
+	const sourceLink = project.links.find((l) =>
+		l.href.includes('github.com')
+	)?.href;
+	const websiteLink = project.links.find(
+		(l) => !l.href.includes('github.com')
+	)?.href;
+
+	return {
+		'@type': sourceLink ? 'SoftwareSourceCode' : 'CreativeWork',
+		name: project.name,
+		description: project.description,
+		url: websiteLink || sourceLink || `${BASE_URL}/projects`,
+		...(sourceLink ? { codeRepository: sourceLink } : {}),
+		...(project.image ? { image: project.image } : {}),
+		author: { '@id': PERSON_ID },
+		keywords: project.tags.join(', '),
+	};
+}
+
+/**
  * ProfilePage JSON-LD scoped strictly to the homepage (/).
  */
-export function buildProfilePageJsonLd() {
+export function buildProfilePageJsonLd(featuredProjects: Project[] = []) {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'ProfilePage',
 		'@id': `${BASE_URL}/#profilepage`,
 		url: BASE_URL,
 		mainEntity: { '@id': PERSON_ID },
+		...(featuredProjects.length > 0
+			? { hasPart: featuredProjects.map(buildProjectJsonLd) }
+			: {}),
 	};
 }
 
@@ -128,29 +157,11 @@ export function buildProjectsCollectionJsonLd(projects: Project[]) {
 		mainEntity: {
 			'@type': 'ItemList',
 			numberOfItems: projects.length,
-			itemListElement: projects.map((project, index) => {
-				const sourceLink = project.links.find((l) =>
-					l.href.includes('github.com')
-				)?.href;
-				const websiteLink = project.links.find(
-					(l) => !l.href.includes('github.com')
-				)?.href;
-
-				return {
-					'@type': 'ListItem',
-					position: index + 1,
-					item: {
-						'@type': sourceLink ? 'SoftwareSourceCode' : 'CreativeWork',
-						name: project.name,
-						description: project.description,
-						url: websiteLink || sourceLink || `${BASE_URL}/projects`,
-						...(sourceLink ? { codeRepository: sourceLink } : {}),
-						...(project.image ? { image: project.image } : {}),
-						author: { '@id': PERSON_ID },
-						keywords: project.tags.join(', '),
-					},
-				};
-			}),
+			itemListElement: projects.map((project, index) => ({
+				'@type': 'ListItem',
+				position: index + 1,
+				item: buildProjectJsonLd(project),
+			})),
 		},
 	};
 }

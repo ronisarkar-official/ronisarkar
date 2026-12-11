@@ -81,7 +81,6 @@ export default function NowPlayingClient({ initialData }: Props) {
 								fill
 								sizes="56px"
 								className="object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-								unoptimized
 								priority={false}
 								onError={() => setFailedImageUrl(data.albumImageUrl ?? null)}
 							/>

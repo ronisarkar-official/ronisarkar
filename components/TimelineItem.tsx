@@ -17,6 +17,15 @@ const COLLAPSE_TRANSITION = {
 	ease: [0.22, 1, 0.36, 1] as const,
 };
 
+function getOptimizedLogoUrl(src?: string): string | undefined {
+	if (!src) return src;
+	if (src.startsWith('https://ik.imagekit.io/')) {
+		const url = new URL(src);
+		return `${url.origin}${url.pathname}?tr=w-96,h-96,cm-pad_resize,q-80,f-auto`;
+	}
+	return src;
+}
+
 export default function TimelineItem({ experience, defaultOpen = false }: Props) {
 	const { name, href, title, logo, start, end, description } = experience;
 	const [open, setOpen] = useState(defaultOpen);
@@ -28,9 +37,9 @@ export default function TimelineItem({ experience, defaultOpen = false }: Props)
 			<div className="absolute -left-16 top-4 flex items-center justify-center rounded-full bg-white">
 				<Avatar className="size-12 border">
 					<AvatarImage
-						src={logo}
+						src={getOptimizedLogoUrl(logo)}
 						alt={name}
-						className="bg-background w-fit h-fit"
+						className="bg-background h-full w-full object-contain"
 					/>
 					<AvatarFallback>{name[0]}</AvatarFallback>
 				</Avatar>

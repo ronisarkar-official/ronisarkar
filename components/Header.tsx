@@ -76,10 +76,10 @@ export default function Header() {
 								document.dispatchEvent(new CustomEvent('toggle-command-menu'))
 							}
 							aria-label="Search">
-							<Search className="size-4" />
-							<span className="text-xs">Search..</span>
-							<Kbd>⌘</Kbd>
-							<Kbd>K</Kbd>
+							<Search className="size-4" aria-hidden="true" />
+							<span className="text-xs">Search</span>
+							<Kbd aria-hidden="true">⌘</Kbd>
+							<Kbd aria-hidden="true">K</Kbd>
 						</Button>
 						<GitHubStarsButton
 							username="ronisarkar-official"

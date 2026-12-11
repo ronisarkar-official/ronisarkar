@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1797009072.133189,
-    "seen": 1797009135.1012456,
-    "ast_hash": "df2391bb0c91b32b84242cfc29616597",
+    "mtime": 1797009839.8234057,
+    "seen": 1797010789.1227236,
+    "ast_hash": "521a311d4cacc2ebe8beca816ed4ab52",
     "semantic_hash": ""
   },
   "app/projects/page.tsx": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "components/Header.tsx": {
-    "mtime": 1796746318.7027695,
-    "seen": 1796746337.1459725,
-    "ast_hash": "d6801f1d3888293158bda8ce3252012d",
+    "mtime": 1797011335.6656473,
+    "seen": 1797011394.866573,
+    "ast_hash": "604b79b816cdfd06c1a630f94605ecb5",
     "semantic_hash": ""
   },
   "components/Icon.tsx": {
@@ -222,9 +222,9 @@
     "semantic_hash": "141305a592ff8b6aa68037018d0fa64a"
   },
   "components/NowPlaying-client.tsx": {
-    "mtime": 1797009062.2194035,
-    "seen": 1797009135.1012697,
-    "ast_hash": "4e3e8e03e24fe9fcbe124cd38156fa5a",
+    "mtime": 1797011335.6243584,
+    "seen": 1797011394.8665802,
+    "ast_hash": "dbda3d77e91a8991f54b79f0d922be8c",
     "semantic_hash": ""
   },
   "components/NowPlaying.tsx": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "components/TimelineItem.tsx": {
-    "mtime": 1796747335.137858,
-    "seen": 1796747354.4630494,
-    "ast_hash": "15fdeb39ec3e3dc94b7c19fdefea629c",
+    "mtime": 1797011340.9208808,
+    "seen": 1797011394.866591,
+    "ast_hash": "7cfbfb69dcbb37d0ec7d2c03010670a4",
     "semantic_hash": ""
   },
   "components/VisitorCounter.tsx": {
@@ -702,9 +702,9 @@
     "semantic_hash": "2b82e03ae1a59449eb3538c42f2a8258"
   },
   "next.config.ts": {
-    "mtime": 1796472401.4476504,
-    "seen": 1796472541.1087792,
-    "ast_hash": "961f5d24b8367980bd31b26dc3460d56",
+    "mtime": 1797011335.5743852,
+    "seen": 1797011394.8666716,
+    "ast_hash": "02e59ec30a1757d125791bdf7c887dc1",
     "semantic_hash": ""
   },
   "package.json": {
@@ -1284,9 +1284,9 @@
     "semantic_hash": ""
   },
   "components/animate-ui/components/page-transition.tsx": {
-    "mtime": 1796715708.1485991,
-    "seen": 1796715727.0064957,
-    "ast_hash": "09167d056016bac4287a46259d94bf1b",
+    "mtime": 1797010320.6762931,
+    "seen": 1797010789.1227608,
+    "ast_hash": "74310df7943a9c46c5bc94ead03585d3",
     "semantic_hash": ""
   },
   "env.ts": {
@@ -1296,15 +1296,9 @@
     "semantic_hash": ""
   },
   "lib/seo-schema.ts": {
-    "mtime": 1797009030.705674,
-    "seen": 1797009135.1013515,
+    "mtime": 1797010588.2478874,
+    "seen": 1797010789.1228223,
     "ast_hash": "3d14d48db7b529661d46db2745d518f5",
-    "semantic_hash": ""
-  },
-  "GEO-ANALYSIS.md": {
-    "mtime": 1797008240.5114155,
-    "seen": 1797009135.1013834,
-    "ast_hash": "aeada22dd0f76b44def4550520ab61e8",
     "semantic_hash": ""
   }
 }

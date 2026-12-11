@@ -31,6 +31,14 @@ const nextConfig: NextConfig = {
 				protocol: 'https',
 				hostname: '**.googleusercontent.com',
 			},
+			{
+				protocol: 'https',
+				hostname: '**.spotifycdn.com',
+			},
+			{
+				protocol: 'https',
+				hostname: 'i.scdn.co',
+			},
 		],
 		formats: ['image/avif', 'image/webp'],
 	},
