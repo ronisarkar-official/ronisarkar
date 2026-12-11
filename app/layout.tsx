@@ -9,6 +9,7 @@ import { Analytics } from '@vercel/analytics/react';
 import ClientShell from '@/components/ClientShell';
 import LayoutContainer from '@/components/LayoutContainer';
 import { env } from '@/env';
+import { buildGlobalJsonLd } from '@/lib/seo-schema';
 
 const jetbrainsMono = JetBrains_Mono({
 	variable: '--font-jetbrains-mono',
@@ -79,7 +80,6 @@ export const metadata: Metadata = {
 		},
 	},
 	alternates: {
-		canonical: BASE_URL,
 		types: {
 			'application/rss+xml': `${BASE_URL}/rss.xml`,
 		},
@@ -108,80 +108,8 @@ export const viewport: Viewport = {
 export default function RootLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
-	// Enhanced JSON-LD schema array: Person + WebSite + BreadcrumbList + Organization
-	const jsonLd = [
-		{
-			'@context': 'https://schema.org',
-			'@type': 'Person',
-			name: 'Roni Sarkar',
-			url: BASE_URL,
-			image: 'https://ik.imagekit.io/2zeqzsn1n/portfolio-image1.webp',
-			sameAs: [
-				'https://github.com/ronisarkar-official',
-				'https://www.linkedin.com/in/ronisarkar',
-				'https://twitter.com/ronisarkarDev',
-			],
-			jobTitle: 'Software Engineer & Web Developer',
-			worksFor: {
-				'@type': 'Organization',
-				name: 'spechype',
-				url: BASE_URL,
-			},
-			knowsAbout: [
-				'Next.js',
-				'React',
-				'Node.js',
-				'TypeScript',
-				'JavaScript',
-				'Web Development',
-				'Software Engineering',
-				'Full-Stack Development',
-			],
-			description:
-				'Portfolio of Roni Sarkar, a software engineer specializing in modern web applications with Next.js, React, and Node.js.',
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'WebSite',
-			url: BASE_URL,
-			name: 'Roni Sarkar Portfolio',
-			description:
-				'Portfolio and projects by Roni Sarkar — software engineer and web developer.',
-			author: {
-				'@type': 'Person',
-				name: 'Roni Sarkar',
-			},
-			inLanguage: 'en-US',
-			potentialAction: {
-				'@type': 'SearchAction',
-				target: `${BASE_URL}/search?q={query}`,
-				'query-input': 'required name=query',
-			},
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'BreadcrumbList',
-			itemListElement: [
-				{
-					'@type': 'ListItem',
-					position: 1,
-					name: 'Home',
-					item: BASE_URL,
-				},
-			],
-		},
-		{
-			'@context': 'https://schema.org',
-			'@type': 'ProfilePage',
-			dateCreated: new Date().toISOString().split('T')[0],
-			dateModified: new Date().toISOString().split('T')[0],
-			mainEntity: {
-				'@type': 'Person',
-				name: 'Roni Sarkar',
-				url: BASE_URL,
-			},
-		},
-	];
+	// Global JSON-LD schema array: Person + WebSite (page-specific schemas live in their routes)
+	const jsonLd = buildGlobalJsonLd();
 
 	return (
 		<html
@@ -189,10 +117,6 @@ export default function RootLayout({
 			suppressHydrationWarning>
 			<head>
 				<meta charSet="utf-8" />
-				<meta
-					name="description"
-					content="Roni Sarkar - Software engineer and web developer building modern web apps with Next.js, React and Node.js. Portfolio, case studies and contact."
-				/>
 				<meta
 					name="google-site-verification"
 					content="h-sOGh3RDTQVIFlEQzlnvqZ7OOPT0bxEQxFnY9W_L5s"
@@ -254,6 +178,10 @@ export default function RootLayout({
 				<link
 					rel="me"
 					href="https://linkedin.com/in/ronisarkar"
+				/>
+				<link
+					rel="me"
+					href="https://www.youtube.com/@skillglitch"
 				/>
 
 				{/* RSS feed auto-discovery */}

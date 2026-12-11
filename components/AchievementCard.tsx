@@ -2,6 +2,8 @@ import React from 'react';
 import Image from 'next/image';
 import type { Award } from '@/lib/sanity';
 import dayjs from 'dayjs';
+import { PortableText } from '@portabletext/react';
+import { Badge } from '@/components/ui/Badge';
 
 interface Props {
 	award: Award;
@@ -36,6 +38,36 @@ export function AchievementCard({ award }: Props) {
 			<h2 className="text-xl font-bold mb-2 line-clamp-2 text-foreground group-hover:text-primary transition-colors">
 				{award.title}
 			</h2>
+
+			{(award.prize || award.grade) && (
+				<div className="flex flex-wrap gap-1.5 mb-2">
+					{award.prize && (
+						<Badge variant="secondary" className="text-xs">
+							{award.prize}
+						</Badge>
+					)}
+					{award.grade && (
+						<Badge variant="outline" className="text-xs">
+							{award.grade}
+						</Badge>
+					)}
+				</div>
+			)}
+
+			{award.description && award.description.length > 0 && (
+				<div className="text-sm text-muted-foreground mb-3 line-clamp-3 prose prose-sm dark:prose-invert max-w-none">
+					<PortableText
+						value={award.description}
+						components={{
+							marks: {
+								link: ({ children }) => (
+									<span className="underline underline-offset-4">{children}</span>
+								),
+							},
+						}}
+					/>
+				</div>
+			)}
 
 			<div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground mt-auto pt-2">
 				{award.date && (

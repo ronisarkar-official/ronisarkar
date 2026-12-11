@@ -13,6 +13,11 @@ import { ShareMenu } from '@/components/share-menu';
 import { TOCMinimap } from '@/components/toc-minimap';
 import { extractTocFromPortableText } from '@/lib/toc';
 import { env } from '@/env';
+import {
+  PERSON_ID,
+  PROFILE_IMAGE_URL,
+  buildBreadcrumbJsonLd,
+} from '@/lib/seo-schema';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
@@ -100,15 +105,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       dateModified: post._updatedAt,
       author: {
         '@type': 'Person',
-        name: post.author.name,
-        url: post.author.social?.website || baseUrl,
+        '@id': PERSON_ID,
+        name: 'Roni Sarkar',
+        url: baseUrl,
       },
       publisher: {
-        '@type': 'Organization',
+        '@type': 'Person',
+        '@id': PERSON_ID,
         name: 'Roni Sarkar',
         logo: {
           '@type': 'ImageObject',
-          url: `${baseUrl}/favicon.ico`,
+          url: PROFILE_IMAGE_URL,
         },
       },
       description: post.excerpt,
@@ -118,26 +125,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         '@id': `${baseUrl}/blog/${slug}`,
       },
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
-        { '@type': 'ListItem', position: 2, name: 'Blogs', item: `${baseUrl}/blog` },
-        { '@type': 'ListItem', position: 3, name: post.title, item: `${baseUrl}/blog/${slug}` },
-      ],
-    },
+    buildBreadcrumbJsonLd([
+      { name: 'Home', url: baseUrl },
+      { name: 'Blogs', url: `${baseUrl}/blog` },
+      { name: post.title, url: `${baseUrl}/blog/${slug}` },
+    ]),
   ];
-
-  const description =
-    post.seo?.metaDescription ||
-    post.excerpt ||
-    `Read ${post.title} by ${post.author?.name || 'Roni Sarkar'} — web development and software engineering article.`;
 
   return (
     <div className="relative min-h-screen bg-background">
-      {/* Meta description for SEO and search engine crawlers */}
-      <meta name="description" content={description} />
 
       {/* Floating TOC Minimap on Desktop & Tablets */}
       {tocItems.length > 0 && (

@@ -3,11 +3,25 @@ import BlogSearch from '@/components/blog/BlogSearch';
 import BlogGridSkeleton from '@/components/blog/BlogGridSkeleton';
 import { getAllSanityPosts, getAllCategories } from '@/lib/sanity';
 import type { Metadata } from 'next';
+import {
+	BASE_URL,
+	buildBlogCollectionJsonLd,
+	buildBreadcrumbJsonLd,
+} from '@/lib/seo-schema';
 
 export const metadata: Metadata = {
 	title: 'Blog',
 	description:
 		'Articles, tutorials, and insights by Roni Sarkar on web development, React, Next.js, and modern software engineering.',
+	alternates: {
+		canonical: '/blog',
+	},
+	openGraph: {
+		title: 'Blog | Roni Sarkar',
+		description:
+			'Articles, tutorials, and insights by Roni Sarkar on web development, React, Next.js, and modern software engineering.',
+		url: '/blog',
+	},
 };
 
 export const revalidate = 60;
@@ -39,10 +53,24 @@ async function BlogContent() {
 		getAllCategories(),
 	]);
 
+	const jsonLd = [
+		buildBlogCollectionJsonLd(posts),
+		buildBreadcrumbJsonLd([
+			{ name: 'Home', url: BASE_URL },
+			{ name: 'Blog', url: `${BASE_URL}/blog` },
+		]),
+	];
+
 	return (
-		<BlogSearch
-			initialPosts={posts}
-			categories={categories}
-		/>
+		<>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+			/>
+			<BlogSearch
+				initialPosts={posts}
+				categories={categories}
+			/>
+		</>
 	);
 }

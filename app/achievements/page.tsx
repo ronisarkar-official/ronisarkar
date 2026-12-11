@@ -1,10 +1,19 @@
 import { AchievementCard } from '@/components/AchievementCard';
 import { getAwards } from '@/lib/sanity';
 import { Metadata } from 'next';
+import { BASE_URL, buildBreadcrumbJsonLd } from '@/lib/seo-schema';
 
 export const metadata: Metadata = {
 	title: 'Achievements',
 	description: 'Explore my awards, hackathon wins, and professional certifications.',
+	alternates: {
+		canonical: '/achievements',
+	},
+	openGraph: {
+		title: 'Achievements | Roni Sarkar',
+		description: 'Explore my awards, hackathon wins, and professional certifications.',
+		url: '/achievements',
+	},
 };
 
 // Revalidate every 6 hours
@@ -20,8 +29,17 @@ export default async function AchievementsPage() {
 		return new Date(b.date).getTime() - new Date(a.date).getTime();
 	});
 
+	const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+		{ name: 'Home', url: BASE_URL },
+		{ name: 'Achievements', url: `${BASE_URL}/achievements` },
+	]);
+
 	return (
 		<article className="mt-8 flex flex-col gap-8 pb-16">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+			/>
 			<div className="flex flex-col gap-4">
 				<h1 className="title text-4xl font-bold">Achievements</h1>
 				<p className="text-muted-foreground">

@@ -29,6 +29,11 @@ import NowPlaying from '@/components/NowPlaying';
 import ContributionGraph from '@/components/contribution-graph';
 import SpringAnimated from '@/components/SpringAnimated';
 import BelowFoldWidgets from '@/components/BelowFoldWidgets';
+import {
+	BASE_URL,
+	buildBreadcrumbJsonLd,
+	buildProfilePageJsonLd,
+} from '@/lib/seo-schema';
 
 const LIMIT = 2; // max show 2
 
@@ -39,6 +44,9 @@ export const metadata: Metadata = {
 	title: 'Roni Sarkar — Software Engineer & Web Developer',
 	description:
 		'Roni Sarkar - Full-Stack Developer specializing in Next.js, React, and modern web technologies. View my portfolio, projects, and blog posts.',
+	alternates: {
+		canonical: '/',
+	},
 };
 
 export default async function Home() {
@@ -68,8 +76,17 @@ export default async function Home() {
 	const email = settings?.email || 'ronisarkar10938@gmail.com';
 	const websiteUrl = settings?.websiteUrl || 'https://roni-sarkar.vercel.app';
 
+	const homeJsonLd = [
+		buildProfilePageJsonLd(),
+		buildBreadcrumbJsonLd([{ name: 'Home', url: BASE_URL }]),
+	];
+
 	return (
 		<article className="mt-8 flex flex-col gap-6 pb-16 ">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+			/>
 			<section className="flex flex-col items-start gap-8 md:flex-row-reverse md:items-center md:justify-between">
 				<div className="mx-auto md:mr-0 md:mx-0">
 					<SpringAnimated

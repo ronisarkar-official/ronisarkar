@@ -15,9 +15,10 @@ import Icon from './Icon';
 interface Props {
 	project: Project;
 	eager?: boolean;
+	headingLevel?: 'h2' | 'h3';
 }
 
-export function ProjectCard({ project, eager = false }: Props) {
+export function ProjectCard({ project, eager = false, headingLevel = 'h3' }: Props) {
 	const { name, description, image, tags, links } = project;
 
 	return (
@@ -37,7 +38,7 @@ export function ProjectCard({ project, eager = false }: Props) {
 				)}
 			</CardHeader>
 			<CardContent className="flex flex-col gap-2">
-				<CardTitle>{name}</CardTitle>
+				<CardTitle as={headingLevel}>{name}</CardTitle>
 				<Markdown
 					components={{
 						p: ({ ...props }) => (

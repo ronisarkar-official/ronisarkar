@@ -11,9 +11,8 @@ function getClientGreeting(): string {
 }
 
 export default function Greeting() {
-	// Start with a deterministic placeholder so SSR and hydration match,
-	// avoiding React bailing out when useEffect updates to the client's local time.
-	const [greeting, setGreeting] = React.useState<string>('\u00A0');
+	// Start with a deterministic non-empty greeting so SSR HTML never emits an empty <h2>
+	const [greeting, setGreeting] = React.useState<string>('Hello');
 
 	React.useEffect(() => {
 		// Set greeting using user's actual browser/local device time

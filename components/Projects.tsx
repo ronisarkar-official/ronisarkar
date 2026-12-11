@@ -4,9 +4,10 @@ import { ProjectCard } from "./ProjectCard";
 
 interface Props {
   limit?: number;
+  headingLevel?: 'h2' | 'h3';
 }
 
-export default function Projects({ limit }: Props) {
+export default function Projects({ limit, headingLevel = 'h3' }: Props) {
   try {
     const { projects } = projectSchema.parse(data);
     const displayProjects = limit ? projects.slice(0, limit) : projects;
@@ -26,6 +27,7 @@ export default function Projects({ limit }: Props) {
             key={project.name}
             project={project}
             eager={!limit && index < 2}
+            headingLevel={headingLevel}
           />
         ))}
       </section>

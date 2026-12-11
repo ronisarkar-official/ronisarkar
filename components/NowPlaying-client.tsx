@@ -120,9 +120,9 @@ export default function NowPlayingClient({ initialData }: Props) {
 								className="block font-medium text-sm text-zinc-900 dark:text-white truncate hover:underline">
 								{data.title || 'Unknown Track'}
 							</a>
-						:	<h3 className="font-medium text-sm text-zinc-900 dark:text-white truncate">
+						:	<p className="font-medium text-sm text-zinc-900 dark:text-white truncate">
 								{data.title || 'Unknown Track'}
-							</h3>
+							</p>
 						}
 
 						<p className="text-xs text-zinc-600 dark:text-zinc-400 truncate">
