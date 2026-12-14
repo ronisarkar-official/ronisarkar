@@ -65,7 +65,7 @@
     "react-use-measure": "^2.1.7",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "sanity": "^4.22.1",
+    "sanity": "^7.0.0",
     "sonner": "^2.0.8",
     "styled-components": "^6.6.0",
     "tailwind-merge": "^3.7.0",
